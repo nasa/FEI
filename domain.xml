@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fei:domain xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:fei="http://mdms.jpl.nasa.gov/schema/fei">
+    <fei:defaultGroup>default</fei:defaultGroup>
+    <fei:group name="default">
+        <fei:server name="server1">
+            <fei:host>localhost</fei:host>
+            <fei:port>8080</fei:port>
+            <fei:auth>SHA1</fei:auth>
+            <fei:communication>SSL</fei:communication>
+        </fei:server>
+        <fei:fileType name="test_type">
+            <fei:server>server1</fei:server>
+        </fei:fileType>
+    </fei:group>
+</fei:domain>
