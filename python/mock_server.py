@@ -47,9 +47,16 @@ def handle_client(conn):
             request = conn.recv(1024).decode().strip()
             print(f"Received: {request}")
             if request == f"get {filename}":
-                conn.sendall(f"0: {size}\n".encode())
+                conn.sendall(f"0:put {filename}\t{size}\t{timestamp}\n".encode())
                 print(f"Sent get response for {filename}.")
-                conn.sendall(b"a" * size)
+                # The Java client expects a "go" message to proceed with the transfer.
+                go_request = conn.recv(1024).decode().strip()
+                print(f"Received: {go_request}")
+                if go_request == f"0:Proceed with transfer of '{filename}'":
+                    conn.sendall(b"a" * size)
+                else:
+                    print(f"Error: expected 'go', but got '{go_request}'")
+                    return
                 print(f"Sent file data for {filename}.")
             else:
                 # This is the case where the client did not send a get request.

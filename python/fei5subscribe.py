@@ -96,8 +96,11 @@ class Fei5Client:
                 print(f"Downloading {result.name}...")
                 self.send_command(f"get {result.name}")
                 get_response = self.read_line()
-                if get_response.startswith("0:"):
-                    file_size = int(get_response.split(":")[1].strip())
+                if get_response.startswith("0:put"):
+                    response_parts = get_response.split(" ", 1)[1].split("\t")
+                    filename = response_parts[0]
+                    file_size = int(response_parts[1])
+                    self.send_command(f"0:Proceed with transfer of '{filename}'")
                     with open(os.path.join(self.output_dir, result.name), "wb") as f:
                         data_read = 0
                         while data_read < file_size:
